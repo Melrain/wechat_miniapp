@@ -1,0 +1,67 @@
+<!--pages/contact/contact.wxml-->
+<view class="container">
+  <!-- 企业信息卡片 -->
+  <view class="company-card card">
+    <view class="company-name-large">{{contactInfo.companyName}}</view>
+    <view class="company-work-time">
+      <text>工作时间：{{contactInfo.workTime}}</text>
+    </view>
+  </view>
+
+  <!-- 联系方式列表 -->
+  <view class="contact-list">
+    <!-- 电话 -->
+    <view class="contact-item card" bindtap="makePhoneCall">
+      <view class="contact-icon phone-icon">📞</view>
+      <view class="contact-content">
+        <view class="contact-label">联系电话</view>
+        <view class="contact-value">{{contactInfo.phone}}</view>
+      </view>
+      <view class="contact-arrow">></view>
+    </view>
+
+    <!-- 邮箱 -->
+    <view class="contact-item card" bindtap="copyEmail">
+      <view class="contact-icon email-icon">✉️</view>
+      <view class="contact-content">
+        <view class="contact-label">企业邮箱</view>
+        <view class="contact-value">{{contactInfo.email}}</view>
+      </view>
+      <view class="contact-arrow">></view>
+    </view>
+
+    <!-- 微信 -->
+    <view class="contact-item card" bindtap="copyWechat">
+      <view class="contact-icon wechat-icon">💬</view>
+      <view class="contact-content">
+        <view class="contact-label">企业微信</view>
+        <view class="contact-value">{{contactInfo.wechat}}</view>
+      </view>
+      <view class="contact-arrow">></view>
+    </view>
+
+    <!-- 地址 -->
+    <view class="contact-item card" bindtap="openLocation">
+      <view class="contact-icon location-icon">📍</view>
+      <view class="contact-content">
+        <view class="contact-label">公司地址</view>
+        <view class="contact-value">{{contactInfo.address}}</view>
+      </view>
+      <view class="contact-arrow">></view>
+    </view>
+  </view>
+
+  <!-- 地图区域 -->
+  <view class="map-section card">
+    <view class="section-title">公司位置</view>
+    <map 
+      class="map"
+      latitude="{{mapLocation.latitude}}"
+      longitude="{{mapLocation.longitude}}"
+      scale="16"
+      markers="{{[{latitude: mapLocation.latitude, longitude: mapLocation.longitude, title: contactInfo.companyName}]}}"
+      bindtap="openLocation"
+    ></map>
+  </view>
+</view>
+

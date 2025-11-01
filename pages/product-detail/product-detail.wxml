@@ -1,0 +1,44 @@
+<!--pages/product-detail/product-detail.wxml-->
+<view class="container" wx:if="{{product}}">
+  <!-- 产品图片 -->
+  <view class="product-image-section">
+    <image class="product-main-image" src="{{product.image}}" mode="aspectFill"></image>
+  </view>
+
+  <!-- 产品信息 -->
+  <view class="product-info-section card">
+    <view class="product-title">{{product.name}}</view>
+    <view class="product-subtitle">{{product.description}}</view>
+    <view class="product-price-large">{{product.price}}</view>
+  </view>
+
+  <!-- 产品详情 -->
+  <view class="product-detail-section card">
+    <view class="section-header">
+      <text>产品详情</text>
+    </view>
+    <view class="detail-content">
+      <text>{{product.detail}}</text>
+    </view>
+  </view>
+
+  <!-- 产品特性 -->
+  <view class="product-features-section card">
+    <view class="section-header">
+      <text>核心特性</text>
+    </view>
+    <view class="features-list">
+      <view class="feature-item" wx:for="{{product.features}}" wx:key="*this">
+        <text class="feature-icon">✓</text>
+        <text class="feature-text">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="btn-contact btn-primary" bindtap="contactUs">立即咨询</button>
+    <button class="btn-share" open-type="share" bindtap="shareProduct">分享产品</button>
+  </view>
+</view>
+
